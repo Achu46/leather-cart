@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthed() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthed() && request.auth.token.admin == true;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read, write: if isAuthed() && request.auth.uid == userId;
+    }
+
+    match /orders/{orderId} {
+      allow create: if isAuthed() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.status == 'pending_payment';
+
+      allow read: if isAuthed() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow update: if isAdmin() ||
+        (
+          isAuthed() &&
+          resource.data.userId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shippingAddress', 'updatedAt']) &&
+          resource.data.status in ['pending_payment', 'processing']
+        );
+
+      allow delete: if false;
+    }
+  }
+}
+

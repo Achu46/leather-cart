@@ -1,0 +1,14 @@
+node_modules
+.firebase
+.env
+.env.local
+dist
+build
+web/dist
+functions/node_modules
+firebase-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+

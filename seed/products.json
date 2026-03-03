@@ -1,0 +1,44 @@
+[
+  {
+    "id": "classic-leather-wallet",
+    "name": "Classic Leather Wallet",
+    "description": "Hand-stitched full-grain wallet with 8 card slots and RFID protection.",
+    "category": "wallet",
+    "price": 4999,
+    "currency": "inr",
+    "stock": 35,
+    "featured": true,
+    "images": [
+      "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
+    ],
+    "tags": ["wallet", "men", "premium"]
+  },
+  {
+    "id": "urban-messenger-bag",
+    "name": "Urban Messenger Bag",
+    "description": "Durable leather messenger bag for work and travel.",
+    "category": "bag",
+    "price": 12999,
+    "currency": "inr",
+    "stock": 18,
+    "featured": true,
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+    ],
+    "tags": ["bag", "office", "travel"]
+  },
+  {
+    "id": "artisan-leather-belt",
+    "name": "Artisan Leather Belt",
+    "description": "Vegetable-tanned leather belt with brushed steel buckle.",
+    "category": "belt",
+    "price": 3999,
+    "currency": "inr",
+    "stock": 52,
+    "featured": false,
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+    ],
+    "tags": ["belt", "unisex", "casual"]
+  }
+]
