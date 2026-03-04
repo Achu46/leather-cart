@@ -5,10 +5,16 @@ service firebase.storage {
       return request.auth != null && request.auth.token.admin == true;
     }
 
+    // Product images — public read, admin write
     match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Brand logo — public read, admin write
+    match /brand/{allPaths=**} {
       allow read: if true;
       allow write: if isAdmin();
     }
   }
 }
-
